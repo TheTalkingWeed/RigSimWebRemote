@@ -19,6 +19,16 @@ The sound stays on the PC. The remote only sends control changes, so it adds no 
 - **Several addresses:** if RigSim lists more than one address (VPNs and virtual machines add some), try the others.
 - **New code:** this disconnects every device. Scan the new QR code to reconnect.
 
+## Hosted page (GitHub Pages)
+
+**https://thetalkingweed.github.io/RigSimWebRemote/** is a launcher:
+1. Enter the address and pairing code from RigSim's **Settings › Web remote**.
+2. It remembers them and opens the remote that RigSim serves on your Wi‑Fi.
+
+The hosted copy can't control RigSim itself. GitHub Pages is https, and browsers don't let an https page open the plain `ws://` connection RigSim uses on the local network. Scanning RigSim's QR code skips the launcher and is still the quickest way in.
+
+Every push to `main` redeploys the page ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
+
 ## Security
 
 - The remote works only on your local network.
@@ -84,6 +94,7 @@ Other URL options:
 
 - `?k=CODE` pre-fills the pairing code; the QR code uses it.
 - `?tab=drums` opens a tab: `presets`, `pedals`, `amp`, `looper`, `drums` or `tools`.
+- `?launcher` shows the hosted launcher screen locally.
 - `?host=192.168.0.6:8765` connects to a RigSim at another address, for example when you open `index.html` from a local dev server.
 
 RigSim's test suite (`RigSimTest`) checks the server itself: the WebSocket handshake, framing, pairing denial and messages in both directions.

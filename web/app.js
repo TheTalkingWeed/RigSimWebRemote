@@ -716,6 +716,48 @@
       h("div", h("p.kicker", "Pitch shifter"), pitch)));
   }
 
+  // ===================================================================================== hosted launcher
+  // RigSim serves this page over plain http on the local network. A copy hosted over https (GitHub Pages)
+  // can't open a ws:// connection to the PC (browsers block mixed content), so there it becomes a
+  // launcher: it asks for RigSim's address and pairing code and opens the remote that RigSim serves.
+  const hosted = (location.protocol === "https:" && !query.get("host")) || query.has("launcher");   // ?launcher to test
+
+  function parseAddress(text) {
+    let t = text.trim();
+    if (!t) return null;
+    if (!/^[a-z]+:\/\//i.test(t)) t = "http://" + t;
+    try {
+      const u = new URL(t);
+      if (!u.hostname) return null;
+      return { host: u.hostname + ":" + (u.port || "8765"), k: (u.searchParams.get("k") || "").toUpperCase() };
+    } catch { return null; }
+  }
+
+  function showLauncher() {
+    overlay.hidden = false;
+    $("#overlayTitle").textContent = "Open RigSim Remote";
+    $("#overlayText").innerHTML = "Enter the address and pairing code shown in RigSim under <b>Settings &rsaquo; Web remote</b>. "
+                                + "Easiest: scan the QR code there with this device's camera.";
+    pairForm.hidden = true;
+    $("#spinner").hidden = true;
+    const form = $("#launchForm"), addr = $("#launchAddr"), lc = $("#launchCode"), err = $("#launchErr");
+    form.hidden = false;
+    addr.value = store.get("addr", "");
+    lc.value = code;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const a = parseAddress(addr.value);
+      const c = (lc.value.replace(/\s+/g, "") || (a && a.k) || "").toUpperCase();
+      err.hidden = !!(a && c.length >= 4);
+      if (!a) { err.textContent = "Enter the address shown in RigSim, e.g. 192.168.0.6:8765"; addr.focus(); return; }
+      if (c.length < 4) { err.textContent = "Enter the pairing code shown in RigSim."; lc.focus(); return; }
+      store.set("addr", a.host);
+      store.set("k", c);
+      location.href = `http://${a.host}/?k=${encodeURIComponent(c)}`;
+    });
+  }
+
   // ===================================================================================== go
-  connect();
+  if (hosted) showLauncher();
+  else connect();
 })();

@@ -69,6 +69,17 @@
         <input id="pairCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABC234">
         <button type="submit">Connect</button>
       </form>
+      <!-- Hosted copy (GitHub Pages, https): opens the remote that RigSim serves on the local network -->
+      <form id="launchForm" hidden>
+        <label for="launchAddr">RigSim address <small>(Settings &rsaquo; Web remote, e.g. 192.168.0.6:8765)</small></label>
+        <input id="launchAddr" class="addr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.0.6:8765">
+        <label for="launchCode">Pairing code</label>
+        <input id="launchCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABC234">
+        <p class="form-err" id="launchErr" hidden></p>
+        <button type="submit">Open the remote</button>
+        <p class="note">Needs RigSim running on a PC on this Wi-Fi with the web remote switched on.
+          <a href="https://github.com/TheTalkingWeed/RigSimWebRemote#readme" target="_blank" rel="noopener">How it works</a></p>
+      </form>
       <div class="spinner" id="spinner"></div>
     </div>
   </div>

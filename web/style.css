@@ -290,11 +290,17 @@ main > section.active { display: block; }
 .overlay p { color: var(--dim); line-height: 1.45; margin: 0 0 16px; }
 .overlay p.err { color: var(--bad); }
 .overlay form { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.overlay form[hidden] { display: none; }
 .overlay label { font-size: 13px; color: var(--dim); }
 .overlay input {
   height: 56px; border-radius: 12px; border: 1px solid var(--outline); background: var(--bg); color: var(--accent);
   font-size: 28px; letter-spacing: .3em; text-align: center; text-transform: uppercase; -webkit-user-select: text; user-select: text;
 }
+.overlay input.addr { font-size: 20px; letter-spacing: .04em; text-transform: none; color: var(--text); }
+.overlay .note { font-size: 12px; text-align: center; margin: 4px 0 0; }
+.overlay .note a { color: var(--cyan); }
+.overlay .form-err { color: var(--bad); font-size: 13px; margin: 0; }
+.overlay .form-err[hidden] { display: none; }
 .overlay form button { height: 50px; border-radius: 12px; background: var(--accent); color: #111; font-weight: 700; font-size: 16px; }
 .spinner { width: 28px; height: 28px; margin: 6px auto 0; border-radius: 50%; border: 3px solid var(--outline); border-top-color: var(--accent); animation: spin 1s linear infinite; }
 .spinner[hidden] { display: none; }

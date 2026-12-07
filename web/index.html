@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RigSim">
+  <title>RigSim Remote</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon-192.png" alt="" class="logo">
+      <div class="brand-text"><b>RIGSIM</b><span>remote</span></div>
+    </div>
+
+    <div class="preset-bar">
+      <button class="icon-btn" id="prevPreset" aria-label="Previous preset">&#9664;</button>
+      <button class="preset-name" id="presetName" aria-label="Open the preset list">
+        <span class="label">Preset</span><span class="value" id="presetValue">-</span>
+      </button>
+      <button class="icon-btn" id="nextPreset" aria-label="Next preset">&#9654;</button>
+      <button class="icon-btn star" id="favButton" aria-label="Favourite">&#9734;</button>
+    </div>
+
+    <div class="top-right">
+      <div class="meters" aria-hidden="true">
+        <div class="meter"><span>IN</span><i id="meterIn"></i></div>
+        <div class="meter"><span>OUT</span><i id="meterOut"></i></div>
+      </div>
+      <button class="mute" id="muteButton" aria-label="Mute"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v8M7.05 6.05a8 8 0 1 0 9.9 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      <span class="conn" id="connDot" title="Connection"></span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="presets">Presets</button>
+    <button data-tab="pedals" class="active">Pedals</button>
+    <button data-tab="amp">Amp &amp; Cab</button>
+    <button data-tab="looper">Looper <i class="dot" id="looperDot"></i></button>
+    <button data-tab="drums">Drums <i class="dot" id="drumsDot"></i></button>
+    <button data-tab="tools">Tools <i class="dot" id="toolsDot"></i></button>
+  </nav>
+
+  <main id="main">
+    <section data-page="presets"></section>
+    <section data-page="pedals" class="active"></section>
+    <section data-page="amp"></section>
+    <section data-page="looper"></section>
+    <section data-page="drums"></section>
+    <section data-page="tools"></section>
+  </main>
+
+  <!-- Shown while not connected -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="card">
+      <img src="icon-192.png" alt="" class="big-logo">
+      <h1 id="overlayTitle">Connecting to RigSim&hellip;</h1>
+      <p id="overlayText">Make sure RigSim is running on your PC with <b>Settings &rsaquo; Web remote</b> switched on.</p>
+      <form id="pairForm" hidden>
+        <label for="pairCode">Pairing code <small>(shown in RigSim under Settings &rsaquo; Web remote)</small></label>
+        <input id="pairCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABC234">
+        <button type="submit">Connect</button>
+      </form>
+      <div class="spinner" id="spinner"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
